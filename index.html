@@ -1,54 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokédex</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="shortcut icon" href="icon.ico" type="image/x-icon">
-</head>
-<body>
-    <header>
-        <h1>Pokédex</h1>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pokédex — Browse all 1025 Pokémon</title>
+    <meta name="description" content="A fast, searchable Pokédex with every Pokémon from Kanto to Paldea: types, base stats, abilities and Pokédex entries.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://raw.githubusercontent.com data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://faridlyk.github.io/pokedex/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pokédex — Browse all 1025 Pokémon">
+    <meta property="og:description" content="Search and filter every Pokémon by name, number, type and generation.">
+    <meta property="og:url" content="https://faridlyk.github.io/pokedex/">
+    <meta property="og:image" content="https://faridlyk.github.io/pokedex/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Critical resources: fetched in parallel with the stylesheet. -->
+    <link rel="preload" href="assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="data/pokemon.json" as="fetch" crossorigin>
+    <link rel="modulepreload" href="assets/js/render.js">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script type="module" src="assets/js/app.js"></script>
+
+    <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to results</a>
+
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="./">
+          <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2A14 14 0 0 0 2 16h28A14 14 0 0 0 16 2Z" fill="#ef4444" />
+            <path d="M2 16a14 14 0 0 0 28 0Z" fill="#fff" />
+            <g fill="none" stroke="#1f2430" stroke-width="2.5">
+              <circle cx="16" cy="16" r="14" />
+              <path d="M2 16h9.5m9 0H30" />
+            </g>
+            <circle cx="16" cy="16" r="4.25" fill="#fff" stroke="#1f2430" stroke-width="2.5" />
+          </svg>
+          <span>Pokédex</span>
+        </a>
+
+        <div class="search" role="search">
+          <label for="search" class="visually-hidden">Search Pokémon by name or number</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="search" type="search" placeholder="Search by name or number" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <kbd class="search-hint" aria-hidden="true">/</kbd>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="chips" id="type-filter" role="group" aria-label="Filter by type">
+          <!--#types--><button type="button" class="chip chip-all" data-type="" aria-pressed="true">All types</button><button type="button" class="chip t-normal" data-type="normal" aria-pressed="false">Normal</button><button type="button" class="chip t-fire" data-type="fire" aria-pressed="false">Fire</button><button type="button" class="chip t-water" data-type="water" aria-pressed="false">Water</button><button type="button" class="chip t-grass" data-type="grass" aria-pressed="false">Grass</button><button type="button" class="chip t-electric" data-type="electric" aria-pressed="false">Electric</button><button type="button" class="chip t-ice" data-type="ice" aria-pressed="false">Ice</button><button type="button" class="chip t-fighting" data-type="fighting" aria-pressed="false">Fighting</button><button type="button" class="chip t-poison" data-type="poison" aria-pressed="false">Poison</button><button type="button" class="chip t-ground" data-type="ground" aria-pressed="false">Ground</button><button type="button" class="chip t-flying" data-type="flying" aria-pressed="false">Flying</button><button type="button" class="chip t-psychic" data-type="psychic" aria-pressed="false">Psychic</button><button type="button" class="chip t-bug" data-type="bug" aria-pressed="false">Bug</button><button type="button" class="chip t-rock" data-type="rock" aria-pressed="false">Rock</button><button type="button" class="chip t-ghost" data-type="ghost" aria-pressed="false">Ghost</button><button type="button" class="chip t-dragon" data-type="dragon" aria-pressed="false">Dragon</button><button type="button" class="chip t-dark" data-type="dark" aria-pressed="false">Dark</button><button type="button" class="chip t-steel" data-type="steel" aria-pressed="false">Steel</button><button type="button" class="chip t-fairy" data-type="fairy" aria-pressed="false">Fairy</button><!--/types-->
+        </div>
+      </div>
     </header>
 
-    <nav class="nav">
-        <ul class="nav-list">
-            <li class="nav-item"><button class="btn btn-h" id="see-all">See All</button></li>
-            <li class="nav-item"><button class="btn btn-h normal" id="normal">Normal</button></li>
-            <li class="nav-item"><button class="btn btn-h fire" id="fire">Fire</button></li>
-            <li class="nav-item"><button class="btn btn-h water" id="water">Water</button></li>
-            <li class="nav-item"><button class="btn btn-h grass" id="grass">Grass</button></li>
-            <li class="nav-item"><button class="btn btn-h electric" id="electric">Electric</button></li>
-            <li class="nav-item"><button class="btn btn-h ice" id="ice">Ice</button></li>
-            <li class="nav-item"><button class="btn btn-h fighting" id="fighting">Fighting</button></li>
-            <li class="nav-item"><button class="btn btn-h poison" id="poison">Poison</button></li>
-            <li class="nav-item"><button class="btn btn-h ground" id="ground">Ground</button></li>
-            <li class="nav-item"><button class="btn btn-h flying" id="flying">Flying</button></li>
-            <li class="nav-item"><button class="btn btn-h psychic" id="psychic">Psychic</button></li>
-            <li class="nav-item"><button class="btn btn-h bug" id="bug">Bug</button></li>
-            <li class="nav-item"><button class="btn btn-h rock" id="rock">Rock</button></li>
-            <li class="nav-item"><button class="btn btn-h ghost" id="ghost">Ghost</button></li>
-            <li class="nav-item"><button class="btn btn-h dark" id="dark">Dark</button></li>
-            <li class="nav-item"><button class="btn btn-h dragon" id="dragon">Dragon</button></li>
-            <li class="nav-item"><button class="btn btn-h steel" id="steel">Steel</button></li>
-            <li class="nav-item"><button class="btn btn-h fairy" id="fairy">Fairy</button></li>
-        </ul>
-    </nav>
+    <main id="results" class="container" tabindex="-1">
+      <div class="results-bar">
+        <p class="results-count" id="count" role="status"><!--#count-->1025 Pokémon<!--/count--></p>
+        <div class="selects">
+          <label class="select">
+            <span class="visually-hidden">Generation</span>
+            <select id="generation">
+              <!--#generations--><option value="">All generations</option><option value="1">Generation I · Kanto</option><option value="2">Generation II · Johto</option><option value="3">Generation III · Hoenn</option><option value="4">Generation IV · Sinnoh</option><option value="5">Generation V · Unova</option><option value="6">Generation VI · Kalos</option><option value="7">Generation VII · Alola</option><option value="8">Generation VIII · Galar</option><option value="9">Generation IX · Paldea</option><!--/generations-->
+            </select>
+          </label>
+          <label class="select">
+            <span class="visually-hidden">Sort by</span>
+            <select id="sort">
+              <option value="id">Lowest number</option>
+              <option value="-id">Highest number</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="-name">Name (Z–A)</option>
+              <option value="-total">Highest base stats</option>
+              <option value="-height">Tallest</option>
+              <option value="-weight">Heaviest</option>
+            </select>
+          </label>
+        </div>
+      </div>
 
-    <main>
-        <div class="pokemon-all" id="listPokemon">
+      <ul class="grid" id="grid">
+        <!--#cards--><li class="card t-grass" data-id="1"><a class="card-link" href="?pokemon=1"><span class="card-watermark" aria-hidden="true">#001</span><span class="card-art"><picture><source srcset="img/pokemon/1.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="" width="120" height="120" loading="eager" decoding="async" fetchpriority="high"></picture></span><span class="card-id">#001</span><h2 class="card-name">Bulbasaur</h2><ul class="types"><li class="type t-grass">Grass</li><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>0.7 m</span><span>6.9 kg</span></span></a></li><li class="card t-grass" data-id="2"><a class="card-link" href="?pokemon=2"><span class="card-watermark" aria-hidden="true">#002</span><span class="card-art"><picture><source srcset="img/pokemon/2.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png" alt="" width="120" height="120" loading="eager" decoding="async" fetchpriority="high"></picture></span><span class="card-id">#002</span><h2 class="card-name">Ivysaur</h2><ul class="types"><li class="type t-grass">Grass</li><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>1.0 m</span><span>13.0 kg</span></span></a></li><li class="card t-grass" data-id="3"><a class="card-link" href="?pokemon=3"><span class="card-watermark" aria-hidden="true">#003</span><span class="card-art"><picture><source srcset="img/pokemon/3.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png" alt="" width="120" height="120" loading="eager" decoding="async" fetchpriority="high"></picture></span><span class="card-id">#003</span><h2 class="card-name">Venusaur</h2><ul class="types"><li class="type t-grass">Grass</li><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>2.0 m</span><span>100.0 kg</span></span></a></li><li class="card t-fire" data-id="4"><a class="card-link" href="?pokemon=4"><span class="card-watermark" aria-hidden="true">#004</span><span class="card-art"><picture><source srcset="img/pokemon/4.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="" width="120" height="120" loading="eager" decoding="async" fetchpriority="high"></picture></span><span class="card-id">#004</span><h2 class="card-name">Charmander</h2><ul class="types"><li class="type t-fire">Fire</li></ul><span class="card-meta"><span>0.6 m</span><span>8.5 kg</span></span></a></li><li class="card t-fire" data-id="5"><a class="card-link" href="?pokemon=5"><span class="card-watermark" aria-hidden="true">#005</span><span class="card-art"><picture><source srcset="img/pokemon/5.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#005</span><h2 class="card-name">Charmeleon</h2><ul class="types"><li class="type t-fire">Fire</li></ul><span class="card-meta"><span>1.1 m</span><span>19.0 kg</span></span></a></li><li class="card t-fire" data-id="6"><a class="card-link" href="?pokemon=6"><span class="card-watermark" aria-hidden="true">#006</span><span class="card-art"><picture><source srcset="img/pokemon/6.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#006</span><h2 class="card-name">Charizard</h2><ul class="types"><li class="type t-fire">Fire</li><li class="type t-flying">Flying</li></ul><span class="card-meta"><span>1.7 m</span><span>90.5 kg</span></span></a></li><li class="card t-water" data-id="7"><a class="card-link" href="?pokemon=7"><span class="card-watermark" aria-hidden="true">#007</span><span class="card-art"><picture><source srcset="img/pokemon/7.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#007</span><h2 class="card-name">Squirtle</h2><ul class="types"><li class="type t-water">Water</li></ul><span class="card-meta"><span>0.5 m</span><span>9.0 kg</span></span></a></li><li class="card t-water" data-id="8"><a class="card-link" href="?pokemon=8"><span class="card-watermark" aria-hidden="true">#008</span><span class="card-art"><picture><source srcset="img/pokemon/8.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#008</span><h2 class="card-name">Wartortle</h2><ul class="types"><li class="type t-water">Water</li></ul><span class="card-meta"><span>1.0 m</span><span>22.5 kg</span></span></a></li><li class="card t-water" data-id="9"><a class="card-link" href="?pokemon=9"><span class="card-watermark" aria-hidden="true">#009</span><span class="card-art"><picture><source srcset="img/pokemon/9.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#009</span><h2 class="card-name">Blastoise</h2><ul class="types"><li class="type t-water">Water</li></ul><span class="card-meta"><span>1.6 m</span><span>85.5 kg</span></span></a></li><li class="card t-bug" data-id="10"><a class="card-link" href="?pokemon=10"><span class="card-watermark" aria-hidden="true">#010</span><span class="card-art"><picture><source srcset="img/pokemon/10.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#010</span><h2 class="card-name">Caterpie</h2><ul class="types"><li class="type t-bug">Bug</li></ul><span class="card-meta"><span>0.3 m</span><span>2.9 kg</span></span></a></li><li class="card t-bug" data-id="11"><a class="card-link" href="?pokemon=11"><span class="card-watermark" aria-hidden="true">#011</span><span class="card-art"><picture><source srcset="img/pokemon/11.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/11.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#011</span><h2 class="card-name">Metapod</h2><ul class="types"><li class="type t-bug">Bug</li></ul><span class="card-meta"><span>0.7 m</span><span>9.9 kg</span></span></a></li><li class="card t-bug" data-id="12"><a class="card-link" href="?pokemon=12"><span class="card-watermark" aria-hidden="true">#012</span><span class="card-art"><picture><source srcset="img/pokemon/12.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png" alt="" width="120" height="120" loading="eager" decoding="async"></picture></span><span class="card-id">#012</span><h2 class="card-name">Butterfree</h2><ul class="types"><li class="type t-bug">Bug</li><li class="type t-flying">Flying</li></ul><span class="card-meta"><span>1.1 m</span><span>32.0 kg</span></span></a></li><li class="card t-bug" data-id="13"><a class="card-link" href="?pokemon=13"><span class="card-watermark" aria-hidden="true">#013</span><span class="card-art"><picture><source srcset="img/pokemon/13.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/13.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#013</span><h2 class="card-name">Weedle</h2><ul class="types"><li class="type t-bug">Bug</li><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>0.3 m</span><span>3.2 kg</span></span></a></li><li class="card t-bug" data-id="14"><a class="card-link" href="?pokemon=14"><span class="card-watermark" aria-hidden="true">#014</span><span class="card-art"><picture><source srcset="img/pokemon/14.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/14.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#014</span><h2 class="card-name">Kakuna</h2><ul class="types"><li class="type t-bug">Bug</li><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>0.6 m</span><span>10.0 kg</span></span></a></li><li class="card t-bug" data-id="15"><a class="card-link" href="?pokemon=15"><span class="card-watermark" aria-hidden="true">#015</span><span class="card-art"><picture><source srcset="img/pokemon/15.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/15.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#015</span><h2 class="card-name">Beedrill</h2><ul class="types"><li class="type t-bug">Bug</li><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>1.0 m</span><span>29.5 kg</span></span></a></li><li class="card t-normal" data-id="16"><a class="card-link" href="?pokemon=16"><span class="card-watermark" aria-hidden="true">#016</span><span class="card-art"><picture><source srcset="img/pokemon/16.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/16.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#016</span><h2 class="card-name">Pidgey</h2><ul class="types"><li class="type t-normal">Normal</li><li class="type t-flying">Flying</li></ul><span class="card-meta"><span>0.3 m</span><span>1.8 kg</span></span></a></li><li class="card t-normal" data-id="17"><a class="card-link" href="?pokemon=17"><span class="card-watermark" aria-hidden="true">#017</span><span class="card-art"><picture><source srcset="img/pokemon/17.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/17.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#017</span><h2 class="card-name">Pidgeotto</h2><ul class="types"><li class="type t-normal">Normal</li><li class="type t-flying">Flying</li></ul><span class="card-meta"><span>1.1 m</span><span>30.0 kg</span></span></a></li><li class="card t-normal" data-id="18"><a class="card-link" href="?pokemon=18"><span class="card-watermark" aria-hidden="true">#018</span><span class="card-art"><picture><source srcset="img/pokemon/18.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#018</span><h2 class="card-name">Pidgeot</h2><ul class="types"><li class="type t-normal">Normal</li><li class="type t-flying">Flying</li></ul><span class="card-meta"><span>1.5 m</span><span>39.5 kg</span></span></a></li><li class="card t-normal" data-id="19"><a class="card-link" href="?pokemon=19"><span class="card-watermark" aria-hidden="true">#019</span><span class="card-art"><picture><source srcset="img/pokemon/19.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#019</span><h2 class="card-name">Rattata</h2><ul class="types"><li class="type t-normal">Normal</li></ul><span class="card-meta"><span>0.3 m</span><span>3.5 kg</span></span></a></li><li class="card t-normal" data-id="20"><a class="card-link" href="?pokemon=20"><span class="card-watermark" aria-hidden="true">#020</span><span class="card-art"><picture><source srcset="img/pokemon/20.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/20.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#020</span><h2 class="card-name">Raticate</h2><ul class="types"><li class="type t-normal">Normal</li></ul><span class="card-meta"><span>0.7 m</span><span>18.5 kg</span></span></a></li><li class="card t-normal" data-id="21"><a class="card-link" href="?pokemon=21"><span class="card-watermark" aria-hidden="true">#021</span><span class="card-art"><picture><source srcset="img/pokemon/21.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/21.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#021</span><h2 class="card-name">Spearow</h2><ul class="types"><li class="type t-normal">Normal</li><li class="type t-flying">Flying</li></ul><span class="card-meta"><span>0.3 m</span><span>2.0 kg</span></span></a></li><li class="card t-normal" data-id="22"><a class="card-link" href="?pokemon=22"><span class="card-watermark" aria-hidden="true">#022</span><span class="card-art"><picture><source srcset="img/pokemon/22.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/22.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#022</span><h2 class="card-name">Fearow</h2><ul class="types"><li class="type t-normal">Normal</li><li class="type t-flying">Flying</li></ul><span class="card-meta"><span>1.2 m</span><span>38.0 kg</span></span></a></li><li class="card t-poison" data-id="23"><a class="card-link" href="?pokemon=23"><span class="card-watermark" aria-hidden="true">#023</span><span class="card-art"><picture><source srcset="img/pokemon/23.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#023</span><h2 class="card-name">Ekans</h2><ul class="types"><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>2.0 m</span><span>6.9 kg</span></span></a></li><li class="card t-poison" data-id="24"><a class="card-link" href="?pokemon=24"><span class="card-watermark" aria-hidden="true">#024</span><span class="card-art"><picture><source srcset="img/pokemon/24.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/24.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#024</span><h2 class="card-name">Arbok</h2><ul class="types"><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>3.5 m</span><span>65.0 kg</span></span></a></li><li class="card t-electric" data-id="25"><a class="card-link" href="?pokemon=25"><span class="card-watermark" aria-hidden="true">#025</span><span class="card-art"><picture><source srcset="img/pokemon/25.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#025</span><h2 class="card-name">Pikachu</h2><ul class="types"><li class="type t-electric">Electric</li></ul><span class="card-meta"><span>0.4 m</span><span>6.0 kg</span></span></a></li><li class="card t-electric" data-id="26"><a class="card-link" href="?pokemon=26"><span class="card-watermark" aria-hidden="true">#026</span><span class="card-art"><picture><source srcset="img/pokemon/26.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#026</span><h2 class="card-name">Raichu</h2><ul class="types"><li class="type t-electric">Electric</li></ul><span class="card-meta"><span>0.8 m</span><span>30.0 kg</span></span></a></li><li class="card t-ground" data-id="27"><a class="card-link" href="?pokemon=27"><span class="card-watermark" aria-hidden="true">#027</span><span class="card-art"><picture><source srcset="img/pokemon/27.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/27.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#027</span><h2 class="card-name">Sandshrew</h2><ul class="types"><li class="type t-ground">Ground</li></ul><span class="card-meta"><span>0.6 m</span><span>12.0 kg</span></span></a></li><li class="card t-ground" data-id="28"><a class="card-link" href="?pokemon=28"><span class="card-watermark" aria-hidden="true">#028</span><span class="card-art"><picture><source srcset="img/pokemon/28.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/28.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#028</span><h2 class="card-name">Sandslash</h2><ul class="types"><li class="type t-ground">Ground</li></ul><span class="card-meta"><span>1.0 m</span><span>29.5 kg</span></span></a></li><li class="card t-poison" data-id="29"><a class="card-link" href="?pokemon=29"><span class="card-watermark" aria-hidden="true">#029</span><span class="card-art"><picture><source srcset="img/pokemon/29.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#029</span><h2 class="card-name">Nidoran♀</h2><ul class="types"><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>0.4 m</span><span>7.0 kg</span></span></a></li><li class="card t-poison" data-id="30"><a class="card-link" href="?pokemon=30"><span class="card-watermark" aria-hidden="true">#030</span><span class="card-art"><picture><source srcset="img/pokemon/30.avif" type="image/avif"><img class="card-img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/30.png" alt="" width="120" height="120" loading="lazy" decoding="async"></picture></span><span class="card-id">#030</span><h2 class="card-name">Nidorina</h2><ul class="types"><li class="type t-poison">Poison</li></ul><span class="card-meta"><span>0.8 m</span><span>20.0 kg</span></span></a></li><!--/cards-->
+      </ul>
+      <div id="sentinel" aria-hidden="true"></div>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty-title">No Pokémon found</p>
+        <p>Try a different name, number or filter.</p>
+        <button type="button" class="button" id="reset">Clear filters</button>
+      </div>
     </main>
 
-    <footer>
-        <p>Code by 
-            <a href="https://github.com/faridlyk" target="_blank">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg" alt="GitHub" class="github-icon">
-            </a>
-            <a href="https://github.com/faridlyk" target="_blank" class="github-name">faridlyk</a>
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>
+          Built by
+          <a href="https://github.com/faridlyk" rel="noopener">
+            <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
+            faridlyk
+          </a>
+          · Data from <a href="https://pokeapi.co/" rel="noopener">PokeAPI</a>
         </p>
+        <p class="footer-legal">Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc.</p>
+      </div>
     </footer>
 
-    <script src="script.js"></script>
-</body>
+    <button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+    </button>
+
+    <dialog class="detail" id="detail" aria-labelledby="detail-title">
+      <div class="detail-inner">
+        <div class="detail-toolbar">
+          <button type="button" class="icon-button" data-nav="-1" aria-label="Previous Pokémon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+          </button>
+          <button type="button" class="icon-button" data-nav="1" aria-label="Next Pokémon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </button>
+          <button type="button" class="icon-button detail-close" data-close aria-label="Close" autofocus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <article class="detail-body" id="detail-body"></article>
+      </div>
+    </dialog>
+  </body>
 </html>

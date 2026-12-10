@@ -1,0 +1,15 @@
+{
+  // Type-checks the plain JavaScript through its JSDoc annotations. Nothing is emitted.
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "nodenext",
+    "lib": ["es2023", "dom", "dom.iterable", "webworker.importscripts"],
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["assets/js/**/*.js", "scripts/**/*.mjs"]
+}
