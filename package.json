@@ -1,0 +1,31 @@
+{
+  "name": "pokedex",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Fast, accessible Pokédex built with vanilla JavaScript and data from PokeAPI.",
+  "license": "MIT",
+  "author": "Farid Awad (https://github.com/faridlyk)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "serve . --listen 5173",
+    "data": "node scripts/update-data.mjs",
+    "images": "node scripts/build-images.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "update": "npm run data && npm run images && npm run prerender",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc",
+    "check": "npm run lint && npm run typecheck && node scripts/prerender.mjs --check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2"
+  }
+}
